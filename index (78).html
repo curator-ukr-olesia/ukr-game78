@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Втеча з Міста Яян</title>
+<meta name="claude:search" content="Інтерактивний навчальний квест українською мовою про займенник як частину мови для 11 класу. Теорія і практика чергуються: окрема сторінка для кожного з дев'яти розрядів із поясненням, таблицями відмінювання та вправою, далі правопис, антисуржик, пошук займенників у цитатах і тест НМТ. Теплі бежеві та сині кольори, ілюстроване місто з брамами, шпаргалка.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4eadb,#161d2c);--card:light-dark(#fffaf2,#212a3d);--card2:light-dark(#efe2cd,#2a3449);--ink:light-dark(#1d2742,#f1e8d8);--mut:light-dark(#5d6680,#aab3c8);--blue:light-dark(#2b4c8c,#8eb1ef);--deep:light-dark(#1d3566,#0f1626);--acc:light-dark(#d9572a,#ff8a5c);--gold:#e8b647;--ok:light-dark(#227a58,#5fd3a3);--bad:light-dark(#c13d28,#ff7a66);--line:light-dark(#e3d4bc,#34405a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.12;margin:0 0 .5em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+html{scroll-padding-top:120px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>#boot{display:grid;place-items:center;min-height:60vh;font-family:Unbounded,sans-serif;color:var(--blue);padding:20px;text-align:center}</style>
+<div id="root"><div id="boot">Місто Яян прокидається…</div></div>
+
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.hero{background:var(--deep);color:#f6ecdc}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-top:24px;padding-bottom:18px}
+.hero h1{font-size:clamp(28px,4.6vw,48px);color:#fff4e0}
+.hero p{color:#d5d9e6;max-width:52ch;margin:0 0 14px}
+.prog{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pbar{flex:1 1 140px;height:12px;background:#ffffff22;border-radius:9px;overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ff8a5c);border-radius:9px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.pill{background:#ffffff18;border:1px solid #ffffff30;padding:6px 12px;border-radius:99px;font-weight:700;font-size:15px;white-space:nowrap}
+.cheatbtn{background:var(--gold);color:#1d2742;font-weight:800;padding:11px 18px;border-radius:12px;min-height:44px;box-shadow:0 4px 0 #b8892a;transition:transform .15s}
+.cheatbtn:hover{transform:translateY(-2px)}
+.city{width:100%;height:auto;display:block}
+.gate-door{transition:transform 1.2s cubic-bezier(.3,.8,.2,1);transform-box:fill-box}
+.gl{transform-origin:left center}.gr{transform-origin:right center}
+.open .gl,.open .gr{transform:scaleX(.12)}
+@keyframes twinkle{50%{opacity:.25}}.star{animation:twinkle 3s infinite}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:12px;padding-top:18px}.hero p{font-size:15px}.city{max-height:190px}}
+@media(max-width:420px){.hero p{display:none}}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 6px 14px -12px #0006}
+nav.tabs .row{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:thin}
+nav.tabs .row+.row{padding-top:0}
+nav.tabs button{flex:none;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:12px;font-weight:700;font-size:15px;min-height:44px;color:var(--mut);transition:background .2s,color .2s}
+nav.tabs button.on{background:var(--blue);color:#fff}
+nav.tabs .n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--card2);color:var(--ink);font-size:13px;flex:none}
+nav.tabs button.on .n{background:#ffffff30;color:#fff}
+nav.tabs button.done .n{background:var(--ok);color:#fff}
+nav.tabs .sub button{font-size:14px;min-height:40px;padding:7px 11px;background:var(--card);border:1px solid var(--line)}
+nav.tabs .sub button .dot{width:10px;height:10px;border-radius:50%;flex:none}
+nav.tabs .sub button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav.tabs .sub button.done::after{content:"✓";color:var(--ok);font-weight:800}
+@media(max-width:600px){nav.tabs button{font-size:14px;padding:8px 10px}}
+main{padding:22px 0 60px}
+</style>
+
+<style>
+.stage{animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.stage>header{display:flex;gap:12px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.kicker{font-weight:800;color:var(--acc);font-size:14px;margin-bottom:4px}
+.stage h2{font-size:clamp(23px,3.4vw,36px)}
+.lead{color:var(--mut);max-width:70ch;margin:0}
+.blk{position:relative;border-radius:20px;padding:22px 20px 20px;margin:26px 0 18px;border:1px solid var(--line)}
+.blk>.lab{position:absolute;top:-14px;left:18px;padding:4px 12px;border-radius:99px;font-weight:800;font-size:13px;color:#fff;display:flex;gap:6px;align-items:center}
+.blk.th{background:var(--card)}
+.blk.th>.lab{background:var(--blue)}
+.blk.pr{background:light-dark(#fff1e6,#2b2430);border-color:light-dark(#f1c9ae,#4a3640)}
+.blk.pr>.lab{background:var(--acc)}
+.blk h3{font-size:18px;color:var(--blue);margin-top:6px}
+.blk.pr h3{color:var(--acc)}
+.blk p{max-width:75ch}
+.def{font-size:18px;border-left:5px solid var(--rc,var(--blue));padding:6px 0 6px 14px;margin:0 0 14px}
+.ex{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}
+.ex li{background:var(--card2);border-radius:12px;padding:9px 12px}
+.ex b,.hl{color:var(--rc,var(--acc));font-weight:800}
+.note{background:light-dark(#fff6dd,#33301f);border:1px solid light-dark(#efd790,#5a5230);border-radius:14px;padding:12px 14px;margin:12px 0}
+.note b{color:light-dark(#8a5f00,#ffd27a)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-weight:800;font-size:14px;background:var(--card2)}
+.badge.ok{background:var(--ok);color:#fff}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{background:var(--acc);color:#fff;font-weight:800;padding:11px 18px;border-radius:12px;min-height:44px;box-shadow:0 4px 0 light-dark(#a8441c,#b8583a);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:var(--card2);color:var(--ink);box-shadow:none}
+.msg{min-height:26px;font-weight:700;margin-top:8px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+th{background:var(--card2);font-weight:800}
+td:first-child{font-weight:700;color:var(--mut);white-space:nowrap}
+.tw{margin:8px 0 14px}
+.tw h4{margin:12px 0 6px;font-size:15px}
+.tw .scroll{border-radius:12px}
+.tw table{min-width:420px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px}.blk{padding:20px 14px 16px}.def{font-size:16px}}
+.rmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin-top:12px}
+.rmap button{text-align:start;border-radius:16px;padding:12px 14px;color:#fff;min-height:90px;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 0 #0003}
+.rmap button:hover{transform:translateY(-3px)}
+.rmap b{display:block;font-family:Unbounded,sans-serif;font-size:15px;margin-bottom:4px}
+.rmap span{font-size:14px;opacity:.95}
+</style>
+
+<style>
+.w{display:inline-block;padding:1px 1px;margin:1px 0;border-radius:6px;cursor:pointer;transition:background .2s,color .2s}
+.w:hover{background:var(--card2)}
+.w.hit{background:var(--gold);color:#1d2742;font-weight:800}
+.w.placed{background:var(--ok);color:#fff;font-weight:700;cursor:default}
+.w.miss,.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.quote{font-size:18px;line-height:1.9;padding:12px 14px;border-radius:14px;background:var(--card);margin-bottom:10px}
+.quote small{display:block;color:var(--mut);font-size:14px;line-height:1.3}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.cols{grid-template-columns:1fr}.quote{font-size:16px}}
+.col{border:2px dashed var(--line);border-radius:14px;padding:12px;min-height:90px;background:var(--card)}
+.col h4{margin:0 0 8px;font-size:15px}
+.col .q{color:var(--acc);font-weight:800}
+.chip{display:inline-flex;align-items:center;margin:3px;padding:6px 11px;border-radius:10px;background:var(--card2);font-weight:700;font-size:15px;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.chooser{position:sticky;bottom:12px;z-index:15;background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 30px #0004;animation:rise .25s;margin:10px 0}
+.chooser button{background:var(--bg);color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:700;min-height:44px;flex:1 1 auto}
+.bins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:8px}
+@media(max-width:420px){.bins{grid-template-columns:1fr 1fr}}
+.bin{text-align:start;border:2px solid var(--line);border-radius:14px;padding:10px;min-height:84px;background:var(--card);transition:border-color .2s,transform .2s}
+.bin.arm:hover{border-color:var(--acc);transform:translateY(-2px)}
+.bin b{display:block;font-size:14px;margin-bottom:4px}
+.bin .chip{font-size:13px;padding:4px 8px;background:var(--ok);color:#fff}
+.pool{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+.pool button.chip{border:2px solid transparent;min-height:42px;background:var(--card)}
+.pool button.chip.sel{border-color:var(--acc);background:light-dark(#ffe3d3,#4a2e26)}
+.br{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}
+.bri{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;border-radius:12px;background:var(--card)}
+.bri input{width:100px;font:inherit;font-size:16px;padding:7px 8px;border-radius:8px;border:2px solid var(--line);background:var(--card2);color:var(--ink);min-height:40px}
+.bri.ok input{border-color:var(--ok);background:light-dark(#dff3e9,#1d3b31)}
+.bri.no input{border-color:var(--bad)}
+.bri .badge{min-height:40px}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.match button{display:block;width:100%;text-align:start;padding:10px 12px;border-radius:12px;background:var(--card);margin-bottom:8px;min-height:44px;border:2px solid transparent;transition:all .2s}
+.match button.sel{border-color:var(--acc)}
+.match button.ok{background:var(--ok);color:#fff;cursor:default}
+@media(max-width:560px){.match{grid-template-columns:1fr}}
+</style>
+
+<style>
+.qi{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;border:1px solid var(--line)}
+.qi .qq{font-weight:700;margin-bottom:10px;font-size:17px}
+.qi .opts{display:flex;flex-wrap:wrap;gap:8px}
+.qi .opts .opt{flex:1 1 140px;margin:0}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:start;padding:12px 14px;border-radius:12px;background:var(--card2);margin-bottom:8px;border:2px solid transparent;min-height:48px;transition:all .2s}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt .l{font-weight:800;color:var(--blue);flex:none;width:22px}
+.opt.ok{background:var(--ok);color:#fff}.opt.ok .l{color:#fff}
+.opt.bad{background:var(--bad);color:#fff}.opt.bad .l{color:#fff}
+.opt:disabled{cursor:default}
+.expl{margin-top:12px;padding:11px 13px;border-radius:12px;background:var(--card2);text-align:start;animation:rise .3s}
+.deck{max-width:560px;margin:0 auto}
+.fc{position:relative;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px 18px;text-align:center;box-shadow:0 14px 0 -6px var(--card2),0 26px 0 -12px var(--line);animation:cardin .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes cardin{from{transform:translateY(30px) rotate(-3deg);opacity:0}}
+.fc .ph{font-family:Unbounded,sans-serif;font-size:clamp(21px,4vw,30px);margin:10px 0 18px}
+.fc .tag{color:var(--mut);font-size:14px}
+.fc.ok{border-color:var(--ok)}.fc.bad{border-color:var(--bad)}
+.ans{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ans button{flex:1 1 130px;max-width:200px;padding:14px;border-radius:14px;font-weight:800;min-height:52px;color:#fff}
+.ans .y{background:var(--ok)}.ans .n{background:var(--bad)}
+.meter{display:flex;gap:3px;margin:14px 0}
+.meter i{flex:1;height:6px;border-radius:4px;background:var(--line)}
+.meter i.ok{background:var(--ok)}.meter i.bad{background:var(--bad)}
+.feed{max-width:640px;margin:0 auto}
+.post{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;transition:box-shadow .3s}
+.post.done{box-shadow:0 0 0 3px var(--ok)}
+.post .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ava{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:Unbounded,sans-serif;font-size:14px;flex:none}
+.post .nm{font-weight:800;line-height:1.2}.post .tm{color:var(--mut);font-size:13px}
+.post .txt{font-size:18px;line-height:1.95}
+@media(max-width:600px){.post .txt{font-size:16px}}
+.post .bot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;color:var(--mut);font-size:14px;flex-wrap:wrap}
+.heart{display:inline-flex;gap:6px;align-items:center;font-weight:800}
+.heart svg{transition:transform .3s}
+.post.done .heart{color:var(--bad)}.post.done .heart svg{transform:scale(1.3)}
+.w sub{font-size:11px;font-weight:700;margin-left:3px;color:#1d2742;opacity:.75}
+.qnav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.qnav button{width:40px;height:40px;border-radius:10px;background:var(--card2);font-weight:800;font-size:14px}
+.qnav button.cur{outline:3px solid var(--acc)}
+.qnav button.ok{background:var(--ok);color:#fff}.qnav button.bad{background:var(--bad);color:#fff}
+.qnav .sep{flex-basis:100%;font-size:13px;color:var(--mut);font-weight:700;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.qcard h3{font-family:Manrope,sans-serif;font-weight:800;font-size:19px;line-height:1.35}
+.src{font-size:13px;color:var(--mut)}.src a{color:var(--blue)}
+.win{text-align:center;background:var(--deep);color:#f6ecdc;border-radius:24px;padding:22px 16px;overflow:hidden}
+.win h2{color:var(--gold)}
+.win svg{max-width:620px;width:100%;height:auto}
+.walker{transition:transform 3s ease-in-out 1s}
+.open .walker{transform:translateX(150px)}
+.win blockquote{font-style:italic;max-width:56ch;margin:8px auto 16px;color:#d5d9e6}
+</style>
+
+<style>
+.ovl{position:fixed;inset:0;background:#0b1020aa;z-index:50;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(680px,100%);background:var(--card);z-index:51;display:flex;flex-direction:column;animation:slide .35s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 40px #0004}
+@keyframes slide{from{transform:translateX(100%)}}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--blue);color:#fff}
+.drawer header h2{margin:0;font-size:21px}
+.drawer .x{width:44px;height:44px;border-radius:10px;background:#ffffff25;color:#fff;font-size:24px}
+.dtabs{display:flex;gap:6px;padding:10px 14px;overflow-x:auto;border-bottom:1px solid var(--line);flex:none}
+.dtabs button{flex:none;padding:8px 12px;border-radius:10px;font-weight:700;min-height:42px;background:var(--card2)}
+.dtabs button.on{background:var(--acc);color:#fff}
+.dbody{overflow-y:auto;padding:8px 16px 40px;-webkit-overflow-scrolling:touch}
+.dbody h4{margin:16px 0 8px;color:var(--blue)}
+.sp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.sp3{grid-template-columns:1fr}}
+.sp3 div{background:var(--card2);border-radius:12px;padding:10px 12px;line-height:1.7}
+.sp3 b{display:block;color:var(--acc);margin-bottom:2px}
+.red{color:var(--acc);font-weight:800}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+{
+const {useState,useEffect,useRef,useMemo}=React;
+const html=htm.bind(React.createElement);
+const shuffle=(a,seed=7)=>{a=a.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/[’`ʼ]/g,"'").replace(/\s+/g,' ').trim();
+
+
+const S1=[
+ {t:"Друзі схожі на квіти. [Вони|n] наповнюють [наше|a] життя красою.",a:"С. Барнард"},
+ {t:"Без дружби [ніяке|a] спілкування між людьми не має цінності.",a:"Сократ"},
+ {t:"Друг — це [той|n], з [ким|n] легко повірити в [себе|n].",a:"Х. Віллс"},
+ {t:"[Скільки|c] буде падінь у [вашому|a] житті, [стільки|c] [ваш|a] друг падатиме разом з [вами|n].",a:"Народна мудрість"}
+];
+const COLS=[{k:"n",t:"Замість іменника",q:"хто? що?"},{k:"a",t:"Замість прикметника",q:"який? чий?"},{k:"c",t:"Замість числівника",q:"скільки?"}];
+
+const RANKS=[["os","Особові"],["zv","Зворотний"],["pyt","Питальні"],["vid","Відносні"],["zap","Заперечні"],["neo","Неозначені"],["prys","Присвійні"],["vk","Вказівні"],["oz","Означальні"]];
+const CHIPS=[["я","os"],["вони","os"],["ти","os"],["себе","zv"],["Хто винайшов принтер?","pyt"],["Чий це зошит?","pyt"],["Скільки коштує?","pyt"],["Той, хто це зробив…","vid"],["пристрій, що друкує","vid"],["ніхто","zap"],["нічий","zap"],["ніскільки","zap"],["абищо","neo"],["хто-небудь","neo"],["якийсь","neo"],["казна-скільки","neo"],["мій","prys"],["їхній","prys"],["свій","prys"],["той","vk"],["такий","vk"],["стільки","vk"],["кожний","oz"],["весь","oz"],["інший","oz"],["сам","oz"]].map(([w,r],i)=>({id:"c"+i,w,r}));
+
+const BR=[["розмовляла з","він","ним"],["побачила","ти","тебе"],["подарували","я","мені"],["зустрівся з","вона","нею"],["звернутися до","ви","вас"],["подякую","вона","їй"],["побачила на","воно","ньому"],["підійшли до","ми","нас"],["вручити","вони","їм"],["пишаємося","ви","вами"],["прочитано","я","мною"],["дивилися на","він","нього"],["навчався з","ти","тобою"],["бачив у","ми","нас"],["надруковано на","вони","них"],["говорила про","вона","неї"]];
+
+const PH=[["Тримати себе в руках","стримувати свої почуття, володіти собою"],["Записати собі на лобі","дуже добре, надовго запам’ятати"],["Рвати на собі волосся","дуже переживати, впадати у відчай"],["Не чути ніг під собою","бути в надзвичайно піднесеному настрої"],["Говорить сам за себе","не потребує доказів, пояснень"]];
+
+const S3=[
+ ["будь у кого",1,"Окремо: між частинами стоїть прийменник «у»."],
+ ["будь-у кого",0,"Якщо є прийменник, пишемо окремо: будь у кого."],
+ ["казна-скільки",1,"Частини казна-, хтозна-, бозна-, невідь- приєднуємо дефісом."],
+ ["абищо",1,"Частку аби- пишемо разом із займенником."],
+ ["аби-хто",0,"Правильно: абихто — аби- завжди разом (без прийменника)."],
+ ["хтозна-чийого",1,"Хтозна- пишемо через дефіс."],
+ ["де-котрий",0,"Правильно: декотрий — частку де- пишемо разом."],
+ ["котрийсь",1,"Частка -сь завжди разом."],
+ ["ні в кого",1,"З прийменником заперечний займенник пишемо окремо: ні в кого."],
+ ["ні-хто",0,"Правильно: ніхто — ні- разом, коли немає прийменника."],
+ ["невідь-чий",1,"Невідь- — через дефіс."],
+ ["будь-що",1,"Будь- приєднуємо дефісом."],
+ ["хтозна з ким",1,"Прийменник «з» між частинами — пишемо окремо."],
+ ["Дякую Вас",0,"Дякувати кому? — Дякую Вам."],
+ ["Пробачте мені",1,"Пробачати кому? — мені. Нормативно."],
+ ["Кепкувати над ним",0,"Правильно: кепкувати з нього."],
+ ["Телефонувати до нього",0,"Правильно: телефонувати йому (без прийменника)."],
+ ["Вибачити йому",1,"Вибачати кому? — йому."],
+ ["Характерний йому",0,"Правильно: характерний для нього."],
+ ["У даному випадку",0,"Канцелярський штамп. Краще: у цьому випадку."],
+ ["Один і той же",0,"Калька. Правильно: той самий, такий самий."],
+ ["У такому разі",1,"Нормативно (замість «у подібному разі»)."],
+ ["У другий раз",0,"Правильно: іншим разом."],
+ ["Батьки пишалися ними",1,"Ор. в. від «вони» — ними."],
+ ["Спілкуватися з їми",0,"Форма «їми» не існує: спілкуватися з ними."]
+];
+
+const POSTS=[
+ {n:"Г. Сковорода",c:"#8a5a2b",i:"ГС",tm:"1 хв",t:"Любов виникає з любові, коли хочу, щоб [мене|особовий] любили, [я|особовий] [сам|означальний] перший люблю."},
+ {n:"Роальд Дал",c:"#2b4c8c",i:"РД",tm:"1 хв",t:"[Той|вказівний], [хто|відносний] не вірить у чудеса, ніколи [їх|особовий] і не отримає."},
+ {n:"Аристотель",c:"#5b6b7c",i:"А",tm:"1 хв",t:"Є тільки один спосіб уникнути критики: [нічого|заперечний] не робіть, [нічого|заперечний] не говоріть і будьте [ніким|заперечний]."},
+ {n:"Конфуцій",c:"#b8862b",i:"К",tm:"1 хв",t:"У [всьому|означальний] є [своя|присвійний] краса, але не [кожен|означальний] може [її|особовий] побачити."},
+ {n:"Е. Гемінгвей",c:"#3f7a68",i:"ЕГ",tm:"1 хв",t:"Потрібно знаходити головне в [самому|означальний] [собі|зворотний], де б [ти|особовий] не був."},
+ {n:"Індійська мудрість",c:"#b5502f",i:"ІМ",tm:"3 хв",t:"[Деякі|неозначений] речі можуть заволодівати [вашою|присвійний] увагою, але краще зосередьтеся на [тих|вказівний], [які|відносний] заволодівають [вашим|присвійний] серцем."}
+];
+
+const L="АБВГД";
+const T=[
+ {q:"Займенниками є всі слова рядка",o:["вам, мені, учора, хто","добре, чий, мене, казна-кого","хтозна-де, перший, цей, ти","воно, скільки, жоден, я"],a:3,e:"«Учора», «добре», «хтозна-де» — прислівники, «перший» — числівник. У рядку Г лише займенники."},
+ {q:"Усі слова є займенниками в рядку",o:["абиякий, будь-як, декого","казна-котрий, хтозна-де, будь-хто","що-небудь, декотрий, ніскільки","аніяка, бозна-як, хтозна-скільки","дехто, із казна-ким, будь-коли"],a:2,e:"«Будь-як», «хтозна-де», «бозна-як», «будь-коли» — прислівники (відповідають на питання як? де? коли?)."},
+ {q:"Скільки займенників у реченні: «Ми любимо школу, пишаємося нею, бережемо її, турбуємося про неї»?",o:["1","2","3","4","5"],a:3,e:"Ми, нею, її, неї — чотири особові займенники."},
+ {q:"Слово ЩО є займенником у реченні",o:["Я тобі сказати хочу, що мрій дитячих я не розгубив.","Пам’ятайте, що книги — це вікова мудрість людини.","Так тихо, спокійно, що хочеться співати.","Казка — це свіжий вітер, що роздмухує вогник дитячої мрії."],a:3,e:"«Що» можна замінити на «який»: вітер, який роздмухує. Це відносний займенник, член речення. В інших реченнях «що» — сполучник."},
+ {q:"Замінити прикметник «цілий» займенником «увесь» НЕ МОЖНА в реченні",o:["На толоку традиційно збиралася ціла вулиця.","Цілий вік вона тужила за своїм утраченим коханням.","Не вистачить цілого життя, щоб дяку тобі скласти, мамо!","Казан хоч і був цілий, але вже добре пощербився.","Квитки на спектакль були куплені для цілої школи."],a:3,e:"Тут «цілий» означає «неушкоджений», а не «весь»."},
+ {q:"До одного розряду належать усі займенники в рядку",o:["щось, дечий, який, хто-небудь","кого, якому, котрим, скільки","цього, стільки, такими, чиїми","нашого, вашим, ніякий, їхній"],a:1,e:"Кого, якому, котрим, скільки — питально-відносні займенники."},
+ {q:"У якому рядку всі займенники пишуться через дефіс?",o:["ні/хто, казна/який, аби/який, де/що","аби/хто, будь/чий, котрий/сь, де/хто","казна/що, будь/який, хтозна/що, невідь/який","де/котрий, аби/кому, будь/що, чий/небудь"],a:2,e:"Казна-, будь-, хтозна-, невідь- пишемо через дефіс: казна-що, будь-який, хтозна-що, невідь-який."},
+ {q:"Усі займенники треба писати з дефісом у рядку",o:["будь/кому, аби/кого, де/котрим","хтозна/чому, якого/небудь, будь/чого","бозна/за/що, казна/котрий, ні/з/ким","аби/яким, де/котрому, на/будь/якому","у/казна/чому, чого/небудь, до/ні/кого"],a:1,e:"Хтозна-чому, якого-небудь, будь-чого. В інших рядках є аби-/де- (разом) або прийменник (окремо)."},
+ {q:"Окремо з ні пишуться заперечні займенники в рядку",o:["ні/хто, ні/чим, ні/якому, ні/чийому","ні/чим, ні/кому, ні/якому, ні/кого","ні/який, ні/чий, ні/якого, ні/ким","ні/про/що, ні/перед/чим, ні/від/кого, ні/до/якого"],a:3,e:"Окремо — лише коли між ні і займенником є прийменник: ні про що, ні перед чим."},
+ {q:"У якому рядку займенники треба писати разом?",o:["хто(сь), де(якого), будь(якому), аби(чому)","ні(якому), аби(що), де(якого), хто(сь)","який(небудь), будь(у)кого, бозна(чого), аби(кому)","хтозна(чого), аби(з)ким, (про)щось, будь(що)"],a:1,e:"Ніякому, абищо, деякого, хтось — ні-, аби-, де-, -сь пишемо разом."},
+ {q:"У якому рядку допущено орфографічну помилку?",o:["будь-кого","про абикого","будь-укого","казна-який"],a:2,e:"Прийменник розриває займенник — пишемо окремо: будь у кого."},
+ {q:"У якому рядку допущено помилку в написанні займенників?",o:["хтозна-що, аби-який, ніхто, казна-чий","ні з кого, казна-котрий, де з чого, абискільки","хто-небудь, деякий, щось, абихто","невідь-скільки, будь у кого, хтозна в якому, аби в якому"],a:0,e:"Правильно: абиякий — частку аби- пишемо разом."},
+ {q:"У якому рядку всі займенники вжито в орудному відмінку?",o:["будь-яким, ніяким, чогось","кимось, ніскількома, будь-чим","комусь, будь-чим, ні на якому","нічим, котримсь, ні про що"],a:1,e:"Ким? чим? — кимось, ніскількома, будь-чим. «Чогось» — Р. в., «комусь» — Д. в., «ні про що» — Зн. в."},
+ {q:"Правильною є форма займенника в словосполученні",o:["спілкуватися з їми","на тім березі ріки","з твоєго району","до нашіх батьків","всим підприємцям"],a:1,e:"«На тім» — нормативна паралельна форма до «на тому». Правильно також: з ними, з твого, до наших, всім."},
+ {q:"Неправильно утворено форму слова у варіанті",o:["познімали пальта","у чистім полі","усих учасників","стежачи за дітьми","упродовж доби"],a:2,e:"Правильно: усіх учасників."},
+ {q:"НЕПРАВИЛЬНО вжито форму займенника в реченні",o:["Зустріти друзів їм сьогодні таки вдалося.","Завдяки їм роботу завершили майже вчасно.","Наше завдання — створити їм добрі умови.","Батьки неабияк пишалися їми за цю перемогу.","На перерві їм повідомили про вихідний день."],a:3,e:"Ор. в. від «вони» — ними: пишалися ними."},
+ {q:"У якому рядку лише один варіант займенника правильний?",o:["на чийому / чиєму подвір’ї","не маю тої / тієї книги","малюнок на ньому / на нім","писати в цьому / в цім зошиті","прикраси на них / на їх"],a:4,e:"Після прийменника особовий займенник має приставний н: на них. «На їх» — помилка. В інших рядках обидві форми нормативні."},
+ {q:"Правильно написано всі займенники в рядку",o:["дехто, ніякий, скільки-небудь, абищо","ніщо, будь-який, де-котрий, ніскільки","будь-що, якийсь, аби-хто, що-небудь","нічий, хто-небудь, де-який, будь-чий","будь-хто, якийсь, ніякий, хто-зна-що"],a:0,e:"Помилки в інших: декотрий, абихто, деякий, хтозна-що."},
+ {q:"Усі займенники написані неправильно в рядку",o:["декому, що-небудь, будь-хто","чого-небудь, будь-якого, ніякий","хтозна з ким, бозна-який, щось","нічого, ні з ким, який-небудь","бозна-до чого, казна-в чому, будь-у кого"],a:4,e:"З прийменником — окремо: бозна до чого, казна в чому, будь у кого."},
+ {q:"На місці пропусків мають бути слова: «Тепер медичну допомогу в Україні надають не лише ___ реєстрації: кожен може вибрати сімейного ___ (терапевта чи педіатра) у ___ поліклініці».",o:["по місцю, лікаря, любій","за місцем, лікара, будь-якій","на місці, лікаря, любій","за місцем, лікаря, будь-якій","по місцю, лікара, довільній"],a:3,e:"За місцем реєстрації; лікаря (Р. в.); у будь-якій (не «любій» — це калька)."}
+];
+const TB=[
+ {q:"Неправильно утворено форму слова у варіанті",o:["морських узбережжів","на твоєму моніторі","хочуть навчатися","згідно з постановою"],a:0,e:"Р. в. множини від «узбережжя» — узбереж."},
+ {q:"Неправильно утворено форму слова у варіанті",o:["пане Костянтине","для всіх дослідників","восьмидесяти років","візьмімо участь"],a:2,e:"Правильно: вісімдесяти років. «Для всіх» — нормативна форма означального займенника."},
+ {q:"На місці пропусків мають бути слова: «На тренінгу Вас навчать ___ (усі секрети) побудови сюжету й покажуть тексти, створені ___ (мотиви) народних казок».",o:["усіх секретів, по мотивам","усіма секретами, по мотивах","усім секретам, за мотивами","усім секретам, по мотивам","усіх секретів, за мотивами"],a:4,e:"Навчати кого чого — усіх секретів (Р. в.); нормативно «за мотивами»."},
+ {q:"Помилковою є форма займенника в рядку",o:["знайти з-посеред чиїхось помилок","перевірити їхні промпти","зовсім не перейматися їми","визначити їй завдання","зупинити вибір на ньому"],a:2,e:"Перейматися ким? — ними."},
+ {q:"Граматичну помилку допущено в рядку",o:["вивчити завдяки ним","спілкуватися з ними","телефонувати їм","зустрітися з нею","допомогти йому"],a:0,e:"Завдяки вимагає давального відмінка: завдяки йому (їм)."},
+ {q:"На місці пропусків мають бути слова: «Пам’ятник ___ прикрашає Тернопіль, а ___ голос і досі звучить у записах».",o:["Соломії Крушельницькій, єї","Соломії Крушельницької, її","Соломії Крушельницькій, її","Соломії Крушельницької, неї","Соломії Крушельницькій, неї"],a:2,e:"Пам’ятник кому? — Крушельницькій (Д. в.); присвійне «її» без приставного н."}
+];
+const ALLT=[...T.map((x,i)=>({...x,k:"t"+i,num:i+1})),...TB.map((x,i)=>({...x,k:"b"+i,num:"Б"+(i+1),bonus:1}))];
+
+
+
+/* ---------- відмінювання ---------- */
+const V=["Н. в.","Р. в.","Д. в.","Зн. в.","Ор. в.","М. в."];
+const D={
+ os12:["Перша і друга особа",["я","ми","ти","ви"],[["я","мене","мені","мене","мною","(на) мені"],["ми","нас","нам","нас","нами","(на) нас"],["ти","тебе","тобі","тебе","тобою","(на) тобі"],["ви","вас","вам","вас","вами","(на) вас"]]],
+ os3:["Третя особа",["він","вона","воно","вони"],[["він","його (до нього)","йому","його (на нього)","ним","(на) ньому, нім"],["вона","її (до неї)","їй","її (на неї)","нею","(на) ній"],["воно","його (до нього)","йому","його (на нього)","ним","(на) ньому, нім"],["вони","їх (до них)","їм","їх (на них)","ними","(на) них"]]],
+ zv:["Зворотний займенник",["себе"],[["—","себе","собі","себе","собою","(на) собі"]]],
+ pyt1:["Хто, що, який",["хто","що","який, яке","яка","які"],[["хто","кого","кому","кого","ким","на кому, на кім"],["що","чого","чому","що","чим","на чому, на чім"],["який, яке","якого","якому","який, якого, яке","яким","на якому, на якім"],["яка","якої","якій","яку","якою","на якій"],["які","яких","яким","які, яких","якими","на яких"]]],
+ pyt2:["Чий, котрий, скільки",["чий, чиє","чия","чиї","котрий","скільки"],[["чий, чиє","чийого","чийому (чиєму)","чий, чийого, чиє","чиїм","на чийому (чиєму, чиїм)"],["чия","чиєї","чиїй","чию","чиєю","на чиїй"],["чиї","чиїх","чиїм","чиї, чиїх","чиїми","на чиїх"],["котрий, котре","котрого","котрому","котрий, котрого, котре","котрим","на котрому (котрім)"],["скільки","скількох","скільком","скільки, скількох","скількома","на скількох"]]],
+ zap:["Заперечні",["ніхто","ніщо","ніякий","нічий"],[["ніхто","нікого (ні до кого)","нікому","нікого (ні на кого)","ніким (ні з ким)","ні на кому"],["ніщо","нічого (ні до чого)","нічому","ніщо (ні на що)","нічим (ні з чим)","ні на чому"],["ніякий","ніякого","ніякому","ніякий, ніякого","ніяким","ні на якому"],["нічий","нічийого","нічийому","нічий, нічийого","нічиїм","ні на чийому"]]],
+ neo:["Неозначені",["хтось","щось","будь-хто","абиякий"],[["хтось","когось","комусь","когось","кимось","на комусь"],["щось","чогось","чомусь","щось","чимось","на чомусь"],["будь-хто","будь-кого (будь до кого)","будь-кому","будь-кого","будь-ким (будь з ким)","будь на кому"],["абиякий","абиякого","абиякому","абиякий, абиякого","абияким","на абиякому"]]],
+ prys1:["Мій, моя, моє, мої",["мій","моя","моє","мої"],[["мій","мого","моєму","мій, мого","моїм","на моєму (моїм)"],["моя","моєї","моїй","мою","моєю","на моїй"],["моє","мого","моєму","моє","моїм","на моєму (моїм)"],["мої","моїх","моїм","мої, моїх","моїми","на моїх"]]],
+ prys2:["Наш, їхній",["наш","наша","їхній","їхня"],[["наш","нашого","нашому","наш, нашого","нашим","на нашому (нашім)"],["наша","нашої","нашій","нашу","нашою","на нашій"],["їхній","їхнього","їхньому","їхній, їхнього","їхнім","на їхньому (їхнім)"],["їхня","їхньої","їхній","їхню","їхньою","на їхній"]]],
+ vk:["Той, та, те, ті, цей",["той","та","те","ті","цей"],[["той","того","тому","той, того","тим","на тому (тім)"],["та","тієї (тої)","тій","ту","тією (тою)","на тій"],["те","того","тому","те","тим","на тому (тім)"],["ті","тих","тим","ті, тих","тими","на тих"],["цей","цього","цьому","цей, цього","цим","на цьому (цім)"]]],
+ oz1:["Весь, вся, всі",["весь, все","вся","всі"],[["весь, все","всього","всьому","весь, всього, все","всім","на всьому, на всім"],["вся","всієї","всій","всю","всією","на всій"],["всі","всіх","всім","всі, всіх","всіма","на всіх"]]],
+ oz2:["Сам, кожний",["сам, саме","сама","самі","кожний, кожне","кожна","кожні"],[["сам, саме","самого","самому","сам, самого, саме","самим","на самому, на самім"],["сама","самої","самій","саму","самою","на самій"],["самі","самих","самим","самі, самих","самими","на самих"],["кожний, кожне","кожного","кожному","кожний, кожного, кожне","кожним","на кожному, на кожнім"],["кожна","кожної","кожній","кожну","кожною","на кожній"],["кожні","кожних","кожним","кожні, кожних","кожними","на кожних"]]]
+};
+const Tbl=(h,rows)=>html`<div class="scroll"><table><thead><tr>${h.map((x,i)=>html`<th key=${i}>${x}</th>`)}</tr></thead><tbody>${rows.map((r,i)=>html`<tr key=${i}>${r.map((c,j)=>html`<td key=${j}>${c}</td>`)}</tr>`)}</tbody></table></div>`;
+const Decl=k=>{const [t,h,c]=D[k];return html`<div class="tw" key=${k}><h4>${t}</h4>${Tbl(["Відмінок",...h],V.map((v,i)=>[v,...c.map(col=>col[i])]))}</div>`};
+const RANKTBL=[["Особові","особа, предмет, явище","я, ми, ти, ви, він, вона, воно, вони"],["Зворотний","виконавець дії","себе"],["Питальні","питання про особу, предмет, ознаку, кількість","хто? що? який? чий? котрий? скільки?"],["Відносні","зв’язують частини складного речення","хто, що, який, чий, котрий, скільки"],["Заперечні","відсутність осіб, предметів, ознак, кількості","ніхто, ніщо, ніякий, нічий, нікотрий, ніскільки"],["Неозначені","невизначеність особи, предмета, якості, кількості","хто-небудь, абищо, якийсь, декотрий, казна-скільки"],["Присвійні","належність предмета особі","мій, наш, твій, ваш, його, її, їхній, свій"],["Вказівні","вказівка на особу, предмет, ознаку, кількість","той, цей, такий, стільки"],["Означальні","узагальнена ознака предмета","сам, самий, весь, всякий, кожний, жодний, інший"]];
+const RankTable=()=>Tbl(["Розряд","Значення","Займенники"],RANKTBL);
+const SPELL=()=>html`<div class="sp3">
+ <div><b>Разом</b>котрий<span class="red">сь</span>, <span class="red">аби</span>що, <span class="red">де</span>якої, який<span class="red">сь</span>, <span class="red">аби</span>чого, <span class="red">де</span>чиїх, <span class="red">ні</span>кого, <span class="red">ні</span>скільки</div>
+ <div><b>Через дефіс</b>який-<span class="red">небудь</span>, <span class="red">будь</span>-хто, <span class="red">казна</span>-скільки, <span class="red">хтозна</span>-чийого, <span class="red">невідь</span>-чий, <span class="red">бозна</span>-які</div>
+ <div><b>Окремо</b>хтозна <span class="red">з</span> ким, будь <span class="red">для</span> кого, де <span class="red">в</span> кого, казна <span class="red">в</span> чому, будь <span class="red">у</span> кого, аби <span class="red">з</span> ким, ні <span class="red">в</span> кого</div></div>
+ <p><b>Ключ:</b> ні-, аби-, де-, -сь — разом; будь-, -небудь, казна-, хтозна-, бозна-, невідь- — через дефіс; якщо між частинами є <b>прийменник</b> — пишемо окремо.</p>`;
+const GOV=[["Дякую Вас","Дякую Вам"],["Пробачте мене","Пробачте мені"],["Кепкувати над ним","Кепкувати з нього"],["Телефонувати до нього","Телефонувати йому"],["Вибачити його","Вибачити йому"],["Характерний йому","Характерний для нього"]];
+const STAMP=[["У подібному разі","У такому разі"],["Наступні питання","Такі питання"],["Один і той же","Той самий, такий самий"],["У другий раз","Іншим разом"],["У даному випадку","У цьому випадку"]];
+
+/* ---------- практика для розрядів ---------- */
+const QZ={
+ pytalni:[
+  {q:"Хто винайшов 3D-принтер?",w:"Хто",o:["питальний","відносний"],a:0,e:"Стоїть у питальному реченні й містить запитання."},
+  {q:"Той, хто це зробив, змінив майбутнє людства.",w:"хто",o:["питальний","відносний"],a:1,e:"Поєднує частини складного речення — відносний."},
+  {q:"Чим корисний 3D-принтер?",w:"Чим",o:["питальний","відносний"],a:0,e:"Запитання — питальний займенник."},
+  {q:"Що він може надрукувати?",w:"Що",o:["питальний","відносний"],a:0,e:"Питальне речення — питальний."},
+  {q:"3D-принтер — пристрій, що використовує метод пошарового друку.",w:"що",o:["питальний","відносний"],a:1,e:"«Що» = «який», з’єднує частини речення — відносний."},
+  {q:"Ви можете створювати речі, які інакше неможливо зробити.",w:"які",o:["питальний","відносний"],a:1,e:"Сполучне слово між частинами складного речення."}],
+ vidnosni:[
+  {q:"Казка — це свіжий вітер, що роздмухує вогник дитячої мрії.",w:"що",o:["займенник","сполучник"],a:0,e:"Можна замінити на «який»: вітер, який роздмухує. Це підмет підрядної частини."},
+  {q:"Я тобі сказати хочу, що мрій дитячих я не розгубив.",w:"що",o:["займенник","сполучник"],a:1,e:"Замінити на «який» не можна, членом речення не є — сполучник."},
+  {q:"Так тихо, спокійно, що хочеться співати.",w:"що",o:["займенник","сполучник"],a:1,e:"Вказує на наслідок, не є членом речення — сполучник."},
+  {q:"Я знаю, що ти хочеш сказати.",w:"що",o:["займенник","сполучник"],a:0,e:"Ти хочеш сказати що? — «що» є додатком, отже, відносний займенник."},
+  {q:"Пам’ятайте, що книги — це вікова мудрість людини.",w:"що",o:["займенник","сполучник"],a:1,e:"Лише з’єднує частини речення — сполучник."}],
+ zaperechni:[
+  {q:"ні/хто",o:["разом","окремо"],a:0,e:"Без прийменника — разом: ніхто."},
+  {q:"ні/з/ким",o:["разом","окремо"],a:1,e:"Прийменник «з» між частинами — ні з ким."},
+  {q:"ні/якому",o:["разом","окремо"],a:0,e:"Ніякому — разом."},
+  {q:"ні/про/що",o:["разом","окремо"],a:1,e:"Ні про що — окремо, бо є прийменник."},
+  {q:"ні/чий",o:["разом","окремо"],a:0,e:"Нічий — разом."},
+  {q:"ні/перед/чим",o:["разом","окремо"],a:1,e:"Ні перед чим — окремо."}],
+ neoznacheni:[
+  {q:"аби/що",o:["разом","через дефіс","окремо"],a:0,e:"Аби- — разом: абищо."},
+  {q:"будь/хто",o:["разом","через дефіс","окремо"],a:1,e:"Будь- — через дефіс."},
+  {q:"казна/скільки",o:["разом","через дефіс","окремо"],a:1,e:"Казна- — через дефіс."},
+  {q:"де/якої",o:["разом","через дефіс","окремо"],a:0,e:"Де- — разом: деякої."},
+  {q:"будь/у/кого",o:["разом","через дефіс","окремо"],a:2,e:"Є прийменник — будь у кого."},
+  {q:"котрий/сь",o:["разом","через дефіс","окремо"],a:0,e:"-сь — разом: котрийсь."},
+  {q:"хтозна/з/ким",o:["разом","через дефіс","окремо"],a:2,e:"Прийменник — хтозна з ким."},
+  {q:"що/небудь",o:["разом","через дефіс","окремо"],a:1,e:"-небудь — через дефіс."}],
+ prysviini:[
+  {q:"Ми зупинилися біля ___ дому (він — чий?).",o:["його","нього"],a:0,e:"Присвійне значення (чий дім?) — без н: біля його дому."},
+  {q:"Ми підійшли до ___ (він).",o:["його","нього"],a:1,e:"Особовий займенник після прийменника — з н: до нього."},
+  {q:"Без ___ допомоги не впоралися б (вона — чия?).",o:["її","неї"],a:0,e:"Чия допомога? — її, без н."},
+  {q:"Без ___ не впоралися б (вона).",o:["її","неї"],a:1,e:"Після прийменника особовий займенник — неї."},
+  {q:"Прийшли з ___ батьками.",o:["нашими","нашіми"],a:0,e:"Правильно: нашими."},
+  {q:"Тренер пишається ___ успіхами (вони — чиїми?).",o:["їхніми","їхнями"],a:0,e:"Ор. в. множини — їхніми."}],
+ vkazivni:[
+  {q:"Один і той же",o:["той самий","такий же самий","один і той самий"],a:0,e:"Калька з російської. Норма: той самий, такий самий."},
+  {q:"У даному випадку",o:["у цьому випадку","в отриманому випадку","у тому самому випадку"],a:0,e:"Штамп. Краще: у цьому випадку."},
+  {q:"Наступні питання (у значенні «ось такі»)",o:["такі питання","дальші питання","подібні питання"],a:0,e:"Коли йдеться про перелік далі — такі питання."},
+  {q:"У подібному разі",o:["у такому разі","у даному разі","в цьому ж разі"],a:0,e:"Норма — у такому разі."},
+  {q:"Не маю ___ книги",o:["тієї й тої — обидва правильні","лише тієї","лише тої"],a:0,e:"Чинний правопис допускає обидві форми: тієї й тої."}],
+ oznachalni:[
+  {q:"«Казан хоч і був цілий, але вже добре пощербився». Чи можна «цілий» замінити на «увесь»?",o:["так","ні"],a:1,e:"Тут «цілий» = неушкоджений, а не «весь»."},
+  {q:"«На толоку збиралася ціла вулиця». Чи можна «цілий» замінити на «увесь»?",o:["так","ні"],a:0,e:"Уся вулиця — заміна можлива."},
+  {q:"Подарунки для ___ учасників",o:["усіх","усих"],a:0,e:"Р. в. множини — усіх (всіх)."},
+  {q:"Дякуємо ___ підприємцям",o:["всім","всим"],a:0,e:"Д. в. множини — всім."},
+  {q:"Він виконав завдання ___ (сам — Ор. в.)",o:["самим","самім"],a:0,e:"Ор. в. — самим. Самім — це паралельна форма М. в. (на самім)."}]
+};
+
+/* ---------- helpers ---------- */
+function parse(t){const out=[];const re=/\[([^|\]]+)\|([^\]]+)\]|([\p{L}'’\-]+)|([^\p{L}\[]+)/gu;let m,i=0;while(m=re.exec(t)){if(m[1])out.push({w:m[1],v:m[2],t:1,id:i++});else if(m[3])out.push({w:m[3],t:0,id:i++});else out.push({s:m[4]})}return out}
+const useDone=(complete,done,markDone)=>useEffect(()=>{if(complete&&!done)markDone()},[complete,done]);
+const Th=({children,c})=>html`<div class="blk th" style=${c?{"--rc":c}:null}><span class="lab">Теорія</span>${children}</div>`;
+const Pr=({children,title,status})=>html`<div class="blk pr"><span class="lab">Практика</span><div style=${{display:"flex",justifyContent:"space-between",gap:"10px",flexWrap:"wrap",alignItems:"baseline"}}><h3>${title}</h3>${status}</div>${children}</div>`;
+
+/* ---------- CITY SVG ---------- */
+function City({gates}){
+ return html`<svg class="city" viewBox="0 0 560 300" role="img" aria-label=${"Місто Яян: відчинено брам "+gates+" з 4"}>
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4c8c"/><stop offset="1" stop-color="#e8a067"/></linearGradient></defs>
+  <rect width="560" height="300" rx="22" fill="url(#sky)"/>
+  ${[[40,30],[120,55],[300,22],[470,40],[520,80],[210,40]].map(([x,y],i)=>html`<circle key=${i} class="star" style=${{animationDelay:i*.5+"s"}} cx=${x} cy=${y} r="2" fill="#fff6d8"/>`)}
+  <circle cx="455" cy="70" r="26" fill="#ffe2a6"/>
+  ${[[70,70,52],[140,40,40],[200,90,46],[262,30,50],[330,60,44],[392,44,40],[452,100,48]].map(([x,top,w],i)=>html`<g key=${i}><rect x=${x} y=${top} width=${w} height=${250-top} fill=${i%2?"#1d3566":"#24427a"}/><path d=${`M${x-4} ${top} L${x+w/2} ${top-26} L${x+w+4} ${top}Z`} fill="#e2622f"/>${[0,1,2].map(k=>html`<rect key=${k} x=${x+w/2-5} y=${top+20+k*34} width="10" height="14" rx="3" fill="#ffd27a" opacity=${(k+i)%3?.9:.35}/>`)}<text x=${x+w/2} y=${top+16} text-anchor="middle" font-family="Unbounded" font-size="11" fill="#ffe2a6">я</text></g>`)}
+  <rect x="10" y="190" width="540" height="90" fill="#c9a77a"/>
+  ${Array.from({length:27},(_,i)=>html`<rect key=${i} x=${10+i*20} y="180" width="12" height="12" fill="#c9a77a"/>`)}
+  ${[0,1,2,3].map(i=>{const x=46+i*128,op=i<gates;return html`<g key=${i} class=${op?"open":""}>
+    <path d=${`M${x} 280 V222 a28 28 0 0 1 56 0 V280Z`} fill="#3a2a1c"/>
+    ${op&&html`<rect x=${x+8} y="226" width="40" height="54" fill="#ffd98a" opacity=".6"/>`}
+    <path d=${`M${x+3} 280 V224 a25 25 0 0 1 25 -25 V280Z`} class="gate-door gl" fill="#8b5e34"/>
+    <path d=${`M${x+28} 280 V199 a25 25 0 0 1 25 25 V280Z`} class="gate-door gr" fill="#8b5e34"/>
+    ${!op&&html`<circle cx=${x+28} cy="246" r="5" fill="#e8b647"/>`}
+    <text x=${x+28} y="296" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="11" fill="#1d2742">брама ${i+1}</text></g>`})}
+  <g transform="translate(18 236)"><circle cx="8" cy="0" r="7" fill="#f1c9a0"/><path d="M-1 -4 Q8 -14 17 -4Z" fill="#6b4a2b"/><rect x="2" y="7" width="12" height="20" rx="4" fill="#e2622f"/><rect x="3" y="27" width="4" height="12" fill="#1d2742"/><rect x="9" y="27" width="4" height="12" fill="#1d2742"/><line x1="18" y1="4" x2="22" y2="40" stroke="#6b4a2b" stroke-width="2.5"/></g>
+ </svg>`;
+}
+
+/* ---------- ПРАКТИКИ ---------- */
+function Quiz({id,st,set,done,markDone,c}){
+ const items=QZ[id];const a=(st.q||{})[id]||{};
+ const pick=(i,j)=>{if(a[i]!=null)return;set(x=>({...x,q:{...(x.q||{}),[id]:{...((x.q||{})[id]||{}),[i]:j}}}))};
+ const n=items.filter((_,i)=>a[i]!=null).length,ok=items.filter((it,i)=>a[i]===it.a).length;
+ useDone(n===items.length,done,markDone);
+ const show=it=>{if(!it.w)return it.q;const k=it.q.indexOf(it.w);return k<0?it.q:html`${it.q.slice(0,k)}<span class="hl" style=${{color:c||"var(--acc)"}}>${it.w}</span>${it.q.slice(k+it.w.length)}`};
+ return html`<div>${items.map((it,i)=>html`<div class="qi" key=${i}><div class="qq">${i+1}. ${show(it)}</div>
+  <div class="opts">${it.o.map((o,j)=>html`<button key=${j} disabled=${a[i]!=null} class=${"opt"+(a[i]!=null&&j===it.a?" ok":a[i]===j&&j!==it.a?" bad":"")} onClick=${()=>pick(i,j)}>${o}</button>`)}</div>
+  ${a[i]!=null&&html`<div class="expl"><b style=${{color:a[i]===it.a?"var(--ok)":"var(--bad)"}}>${a[i]===it.a?"Так! ":"Ні. "}</b>${it.e}</div>`}</div>`)}
+  <div style=${{display:"flex",gap:"10px",alignItems:"center",flexWrap:"wrap"}}><span class=${"badge"+(n===items.length?" ok":"")}>Правильно: ${ok}/${items.length}</span>${n>0&&html`<button class="btn ghost" onClick=${()=>set(x=>({...x,q:{...(x.q||{}),[id]:{}}}))}>Спробувати ще</button>`}</div></div>`;
+}
+
+function Quotes({st,set,done,markDone}){
+ const placed=st.s1||{};
+ const [pick,setPick]=useState(null);const [msg,setMsg]=useState(["",""]);const [miss,setMiss]=useState(null);
+ const quotes=useMemo(()=>S1.map(q=>parse(q.t)),[]);
+ const total=quotes.flat().filter(x=>x.t).length,got=Object.keys(placed).length;
+ useDone(got===total,done,markDone);
+ const click=(qi,tok)=>{const key=qi+"-"+tok.id;if(placed[key])return;if(!tok.t){setMiss(key);setMsg(["bad",tok.w==="це"?"Тут «це» — частка-зв’язка між підметом і присудком, а не займенник.":`«${tok.w}» — не займенник. Шукай слова, що лише вказують, а не називають.`]);setTimeout(()=>setMiss(null),400);return}setPick({key,tok});setMsg(["",`«${tok.w}» — займенник! На яке питання він відповідає?`])};
+ const put=k=>{if(!pick)return;if(pick.tok.v===k){set(s=>({...s,s1:{...(s.s1||{}),[pick.key]:k}}));setMsg(["ok",`Так! «${pick.tok.w}» стоїть ${COLS.find(c=>c.k===k).t.toLowerCase()}.`]);setPick(null)}else setMsg(["bad","Постав питання ще раз: хто? що? / який? чий? / скільки?"])};
+ return html`<${Pr} title="Цитати про дружбу: клікни на кожен займенник і визнач, що він заміняє" status=${html`<span class=${"badge"+(got===total?" ok":"")}>${got}/${total}</span>`}>
+  ${quotes.map((q,qi)=>html`<div class="quote" key=${qi}>${q.map((tk,j)=>tk.s!=null?tk.s:html`<span key=${j} role="button" tabindex="0" onKeyDown=${e=>e.key==="Enter"&&click(qi,tk)} onClick=${()=>click(qi,tk)} class=${"w"+(placed[qi+"-"+tk.id]?" placed":pick&&pick.key===qi+"-"+tk.id?" hit":"")+(miss===qi+"-"+tk.id?" miss":"")}>${tk.w}</span>`)}<small>${S1[qi].a}</small></div>`)}
+  <div class=${"msg "+msg[0]}>${msg[1]}</div>
+  ${pick&&html`<div class="chooser"><span>«${pick.tok.w}» відповідає на питання:</span>${COLS.map(c=>html`<button key=${c.k} onClick=${()=>put(c.k)}>${c.q}</button>`)}</div>`}
+  <div class="cols">${COLS.map(c=>html`<div class="col" key=${c.k}><h4>${c.t} <span class="q">${c.q}</span></h4>${Object.entries(placed).filter(([,v])=>v===c.k).map(([key])=>{const [qi,id]=key.split("-");return html`<span class="chip" key=${key}>${quotes[qi].find(x=>x.id==id).w.toLowerCase()}</span>`})}</div>`)}</div>
+ </${Pr}>`;
+}
+
+function Sort({st,set,done,markDone}){
+ const sorted=st.sort||{};const [sel,setSel]=useState(null);const [m,setM]=useState(["",""]);const [shk,setShk]=useState(null);
+ const pool=useMemo(()=>shuffle(CHIPS,11),[]);const n=Object.keys(sorted).length;
+ useDone(n===CHIPS.length,done,markDone);
+ const drop=r=>{if(!sel)return;const c=CHIPS.find(x=>x.id===sel);if(c.r===r){set(x=>({...x,sort:{...(x.sort||{}),[c.id]:1}}));setM(["ok",`«${c.w}» — ${RANKS.find(x=>x[0]===r)[1].toLowerCase()}. Влучно!`]);setSel(null)}else{setShk(r);setTimeout(()=>setShk(null),400);setM(["bad","Не цей розряд. Подумай: на що вказує слово?"])}};
+ return html`<${Pr} title="Розклади займенники по 9 розрядах" status=${html`<span class=${"badge"+(n===CHIPS.length?" ok":"")}>${n}/${CHIPS.length}</span>`}>
+  <p class="lead">Обери слово, потім торкнися потрібного розряду. Слова в реченнях визначай за роллю: запитання чи зв’язок частин.</p><br/>
+  <div class="pool">${pool.filter(c=>!sorted[c.id]).map(c=>html`<button key=${c.id} class=${"chip"+(sel===c.id?" sel":"")} onClick=${()=>{setSel(c.id);setM(["",""])}}>${c.w}</button>`)}${n===CHIPS.length&&html`<b class="msg ok">Усі слова на своїх місцях!</b>`}</div>
+  <div class="bins">${RANKS.map(([k,t])=>html`<button key=${k} class=${"bin"+(sel?" arm":"")+(shk===k?" shake":"")} onClick=${()=>drop(k)}><b style=${{color:RC[k]}}>${t}</b>${CHIPS.filter(c=>c.r===k&&sorted[c.id]).map(c=>html`<span class="chip" key=${c.id}>${c.w}</span>`)}</button>`)}</div>
+  <div class=${"msg "+m[0]}>${m[1]}</div>
+ </${Pr}>`;
+}
+
+function Brackets({st,set,done,markDone}){
+ const br=st.br||{};const [vals,setVals]=useState({});
+ const ok=BR.filter((b,i)=>br[i]===1||br[i]==="r").length;useDone(ok===BR.length,done,markDone);
+ const check=i=>{const good=norm(vals[i]||"")===BR[i][2];set(x=>({...x,br:{...(x.br||{}),[i]:good?1:Math.min(-1,((x.br||{})[i]||0)-1)}}))};
+ return html`<${Pr} title="Розкрий дужки: постав займенник у потрібну форму" status=${html`<span class=${"badge"+(ok===BR.length?" ok":"")}>${ok}/${BR.length}</span>`}>
+  <p class="lead">Введи форму й натисни OK або Enter. Після двох помилок з’явиться кнопка з відповіддю.</p><br/>
+  <div class="br">${BR.map(([pre,base,ans],i)=>{const r=br[i];const g=r===1||r==="r";return html`<div key=${i} class=${"bri"+(g?" ok":r<0?" no":"")}><span>${pre}</span>${g?html`<input value=${ans} readOnly aria-label=${pre}/>`:html`<input id=${"br"+i} autocapitalize="off" autocomplete="off" aria-label=${pre+" ("+base+")"} placeholder=${"("+base+")"} value=${vals[i]||""} onInput=${e=>setVals(v=>({...v,[i]:e.target.value}))} onKeyDown=${e=>e.key==="Enter"&&check(i)}/>`}${!g&&html`<button class="badge" onClick=${()=>check(i)}>OK</button>`}${!g&&r<=-2&&html`<button class="badge" onClick=${()=>set(x=>({...x,br:{...(x.br||{}),[i]:"r"}}))}>Відповідь</button>`}</div>`})}</div>
+ </${Pr}>`;
+}
+
+function Phrases({st,set,done,markDone}){
+ const ph=st.ph||{};const [lp,setLp]=useState(null);const [m,setM]=useState("");
+ const right=useMemo(()=>shuffle(PH.map((p,i)=>i),5),[]);const n=Object.keys(ph).length;
+ useDone(n===PH.length,done,markDone);
+ const pickR=j=>{if(lp==null||ph[j])return;if(lp===j){set(x=>({...x,ph:{...(x.ph||{}),[j]:1}}));setM("");setLp(null)}else setM("Не пара. Уяви, що означає цей вислів.")};
+ return html`<${Pr} title="З’єднай фразеологізми зі словом «себе» та їхні значення" status=${html`<span class=${"badge"+(n===PH.length?" ok":"")}>${n}/${PH.length}</span>`}>
+  <p class="lead">Обери вислів, потім його значення.</p><br/>
+  <div class="match"><div>${PH.map((p,i)=>html`<button key=${i} class=${ph[i]?"ok":lp===i?"sel":""} onClick=${()=>!ph[i]&&(setLp(i),setM(""))}>${p[0]}</button>`)}</div>
+  <div>${right.map(j=>html`<button key=${j} class=${ph[j]?"ok":""} onClick=${()=>pickR(j)}>${PH[j][1]}</button>`)}</div></div>
+  <div class="msg bad">${m}</div>
+ </${Pr}>`;
+}
+
+function Deck({id,cards,title,st,set,done,markDone}){
+ const deck=useMemo(()=>shuffle(cards.map((c,i)=>i),3),[]);
+ const ans=(st.d||{})[id]||[];const i=ans.length;const [shown,setShown]=useState(null);
+ const fin=i>=deck.length;useDone(fin,done,markDone);
+ const answer=v=>setShown({ok:v===cards[deck[i]][1]});
+ const next=()=>{set(x=>({...x,d:{...(x.d||{}),[id]:[...((x.d||{})[id]||[]),shown.ok?1:0]}}));setShown(null)};
+ const score=ans.filter(Boolean).length;const c=!fin?cards[deck[i]]:null;
+ return html`<${Pr} title=${title} status=${html`<span class=${"badge"+(fin?" ok":"")}>Рахунок: ${score}/${deck.length}</span>`}>
+  <div class="deck">
+   <div class="meter">${deck.map((d,k)=>html`<i key=${k} class=${k<ans.length?(ans[k]?"ok":"bad"):""}></i>`)}</div>
+   ${!fin?html`<div key=${i} class=${"fc"+(shown?(shown.ok?" ok":" bad"):"")}>
+     <div class="tag">Картка ${i+1} з ${deck.length}</div><div class="ph">${c[0]}</div>
+     ${!shown?html`<div class="ans"><button class="y" onClick=${()=>answer(1)}>Правильно</button><button class="n" onClick=${()=>answer(0)}>Помилка</button></div>`
+      :html`<div class="expl"><b style=${{color:shown.ok?"var(--ok)":"var(--bad)"}}>${shown.ok?"Влучно! ":"Не зовсім. "}</b>${c[1]?"Це нормативний варіант. ":"Тут помилка. "}${c[2]}</div><br/><button class="btn" onClick=${next}>Далі</button>`}
+    </div>`
+   :html`<div class="fc ok"><div class="ph">Картки пройдено!</div><p>Правильно: ${score} з ${deck.length}.</p><button class="btn ghost" onClick=${()=>set(x=>({...x,d:{...(x.d||{}),[id]:[]}}))}>Пройти ще раз</button></div>`}
+  </div>
+ </${Pr}>`;
+}
+
+function Feed({st,set,done,markDone}){
+ const found=st.s4||{};const [miss,setMiss]=useState(null);
+ const posts=useMemo(()=>POSTS.map(p=>parse(p.t)),[]);
+ const total=posts.flat().filter(x=>x.t).length,got=Object.keys(found).length;useDone(got===total,done,markDone);
+ const click=(pi,tk)=>{const k=pi+"-"+tk.id;if(found[k])return;if(tk.t)set(x=>({...x,s4:{...(x.s4||{}),[k]:1}}));else{setMiss(k);setTimeout(()=>setMiss(null),400)}};
+ return html`<${Pr} title="Знайди всі займенники в кожному пості" status=${html`<span class=${"badge"+(got===total?" ok":"")}>${got}/${total}</span>`}>
+  <div class="feed">${POSTS.map((p,pi)=>{const need=posts[pi].filter(x=>x.t).length,have=posts[pi].filter(x=>x.t&&found[pi+"-"+x.id]).length,d=have===need;return html`<article key=${pi} class=${"post"+(d?" done":"")}>
+   <div class="top"><div class="ava" style=${{background:p.c}}>${p.i}</div><div><div class="nm">${p.n}</div><div class="tm">${p.tm} · для всіх</div></div></div>
+   <div class="txt">${posts[pi].map((tk,j)=>tk.s!=null?tk.s:html`<span key=${j} role="button" tabindex="0" onKeyDown=${e=>e.key==="Enter"&&click(pi,tk)} onClick=${()=>click(pi,tk)} class=${"w"+(found[pi+"-"+tk.id]?" hit":"")+(miss===pi+"-"+tk.id?" miss":"")}>${tk.w}${found[pi+"-"+tk.id]&&html`<sub>${tk.v}</sub>`}</span>`)}</div>
+   <div class="bot"><span class="heart"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill=${d?"currentColor":"none"} stroke="currentColor" stroke-width="2"/></svg>${d?"Пост розгадано":"Вподобати"}</span><span>займенників: ${have}/${need}</span></div>
+  </article>`})}</div>
+ </${Pr}>`;
+}
+
+/* ---------- РОЗРЯДИ: кольори й теорія ---------- */
+const RC={os:"#2f7fd1",zv:"#d23b3b",pyt:"#9b3fb5",vid:"#c04f9a",zap:"#4d5563",neo:"#e07b22",prys:"#3aa354",vk:"#8a5a2b",oz:"#c99700"};
+const RPAGE={os:"osobovi",zv:"zvorotnyi",pyt:"pytalni",vid:"vidnosni",zap:"zaperechni",neo:"neoznacheni",prys:"prysviini",vk:"vkazivni",oz:"oznachalni"};
+
+const TH={
+ osobovi:()=>html`<p class="def"><b>Особові займенники</b> вказують на особу, яка говорить (я, ми), на особу, до якої звернене мовлення (ти, ви), та на особу чи предмет, про яких говорять (він, вона, воно, вони).</p>
+  <div class="grid2"><div><h3>Особа та число</h3>${Tbl(["Особа","Однина","Множина"],[["I","я","ми"],["II","ти","ви"],["III","він, вона, воно","вони"]])}</div>
+  <div><h3>Як змінюються</h3><p>Мають три особи, змінюються за <b>числами</b> й <b>відмінками</b>, а займенник <b>він</b> — ще й за <b>родами</b> (він, вона, воно).</p></div></div>
+  <h3>Відмінювання</h3>${Decl("os12")}${Decl("os3")}
+  <div class="note"><b>Приставний н.</b> Після прийменника займенники 3-ї особи мають н: до <b>н</b>ього, з <b>н</b>ею, на <b>н</b>их, від <b>н</b>еї. Без прийменника — без н: бачу його, дякую їм. Форм «їми», «з їми», «до їх» не існує.</div>`,
+ zvorotnyi:()=>html`<p class="def"><b>Зворотний займенник себе</b> вказує на виконавця дії. Може стосуватися першої, другої чи третьої особи. Не має форми називного відмінка й уживається лише в непрямих відмінках.</p>
+  <h3>Як яяни говорять про себе</h3><ul class="ex"><li>Яяни — справжні егоїсти, які дбали лише про <b>себе</b>.</li><li>Кожний яянин чує лише <b>себе</b>.</li><li>Будує <b>собі</b> вежу. Пишається <b>собою</b>. Завжди сам по <b>собі</b>.</li></ul>
+  <p>Одна форма для всіх осіб: я пишаюся <b>собою</b>, ти пишаєшся <b>собою</b>, вони пишаються <b>собою</b>.</p>
+  ${Decl("zv")}`,
+ pytalni:()=>html`<p class="def"><b>Питальні займенники</b> (хто? що? який? чий? котрий? скільки?) містять запитання про особу, предмет, ознаку чи кількість і вживаються в <b>питальних реченнях</b>.</p>
+  <ul class="ex"><li><b>Хто</b> винайшов 3D-принтер?</li><li><b>Чим</b> корисний 3D-принтер? <b>Що</b> він може надрукувати?</li></ul>
+  <div class="note"><b>Довідка.</b> Перший прилад для виготовлення об’ємних фігур створив і запатентував американець Чак Галл у 1986 році.</div>
+  <h3>Відмінювання питально-відносних займенників</h3>${Decl("pyt1")}${Decl("pyt2")}`,
+ vidnosni:()=>html`<p class="def"><b>Відносні займенники</b> — ті самі слова (хто, що, який, чий, котрий, скільки), але вони <b>з’єднують частини складного речення</b> і водночас є членами речення.</p>
+  <ul class="ex"><li><b>Той, хто</b> це зробив, змінив майбутнє людства.</li><li>3D-принтер — пристрій, <b>що</b> використовує метод пошарового створення фізичного об’єкта.</li><li>Ви можете створювати речі, <b>які</b> інакше було б неможливо зробити своїми руками.</li></ul>
+  <div class="note"><b>Як відрізнити «що»-займенник від «що»-сполучника?</b> Займенник можна замінити на «який» або поставити до нього питання — він член речення. Сполучник лише з’єднує частини й членом речення не є.</div>
+  <p>Відмінюються так само, як питальні:</p>${Decl("pyt1")}`,
+ zaperechni:()=>html`<p class="def"><b>Заперечні займенники</b> вказують на відсутність особи, предмета, ознак чи кількості: ніхто, нікого, ніщо, нічого, ніякий, нічий, нікотрий, ніскільки.</p>
+  <ul class="ex"><li><b>Ніхто</b> не може догодити яянинам.</li><li><b>Ніщо</b> їх не цікавить, окрім свого «я».</li><li><b>Ніякі</b> прохання, <b>нічиї</b> страждання не здатні зворушити яян.</li><li><b>Нікотрий</b> ніколи не зміниться, бо <b>ніскільки</b> не цікавиться тим, що не стосується його самого.</li></ul>
+  <div class="note"><b>Правопис.</b> Ні- пишемо <b>разом</b>: ніхто, нічий, ніякому. Якщо є прийменник — <b>окремо</b>, у три слова: ні з ким, ні про що, ні в кого.</div>
+  ${Decl("zap")}`,
+ neoznacheni:()=>html`<p class="def"><b>Неозначені займенники</b> вказують на невідомі, неозначені предмети, їхні ознаки, кількість: дехто, будь-хто, хто-небудь, дещо, що-небудь, якийсь, будь-який, чийсь, абичий, декотрий, котрийсь, хтозна-скільки.</p>
+  <ul class="ex"><li><b>Хтось</b> зумів вийти з цього міста?</li><li><b>Будь-хто</b> може це зробити. Місто має сім брам, через <b>будь-яку</b> можна вийти.</li><li>Можливо, <b>дехто</b> робив це? Чи <b>комусь</b> це вдалося?</li><li>Якщо <b>хто-небудь</b> підійде до брами й скаже чарівне слово, то вона відчиниться перед <b>будь-ким</b>.</li></ul>
+  <h3>Правопис неозначених займенників</h3>${SPELL()}
+  ${Decl("neo")}`,
+ prysviini:()=>html`<p class="def"><b>Присвійні займенники</b> вказують на належність когось або чогось певній особі: мій, наш, твій, ваш, його, її, їхній, свій.</p>
+  ${Tbl(["Особа","Займенники"],[["I","мій, наш"],["II","твій, ваш"],["III","їхній (а також його, її, їх)"],["будь-яка","свій"]])}
+  <div class="note"><b>Увага!</b> Значення присвійних можуть мати особові займенники в Р. в.: <b>його, її, їх</b> (чий?). Такі займенники <b>ніколи не мають приставного н</b>: біля <b>його</b> дому, до <b>її</b> подруги.</div>
+  ${Decl("prys1")}${Decl("prys2")}`,
+ vkazivni:()=>html`<p class="def"><b>Вказівні займенники</b> вирізняють один предмет, особу, ознаку з-поміж інших: це, той, такий, стільки.</p>
+  <ul class="ex"><li>Яке ж <b>це</b> слово? Воно <b>таке</b> важке, що його ніхто не може вимовити?</li><li><b>Це</b> слово дуже просте. Але <b>такі</b>, як яяни, не здатні його промовити.</li><li>За <b>стільки</b> часу жоден <b>цього</b> не зробив? — Ні, бо жоден яянин не може сказати слова «ти».</li></ul>
+  <div class="note"><b>Антисуржик.</b> Не «один і той же», а <b>той самий</b>; не «у даному випадку», а <b>у цьому випадку</b>; не «у подібному разі», а <b>у такому разі</b>.</div>
+  ${Decl("vk")}`,
+ oznachalni:()=>html`<p class="def"><b>Означальні займенники</b> узагальнено вказують на предмети, ознаки, кількість: інший, кожний, усякий, весь, самий, сам, жодний.</p>
+  <ul class="ex"><li>Пастушок не був егоїстом. Він не сумнівався <b>жодної</b> хвилини. <b>Сам</b> узяв кволого дідуся на плечі та вирушив до брами.</li><li>— Я не пристосований до <b>іншого</b> світу…</li><li>— <b>Кожний</b> має право на свободу.</li><li><b>Жодного</b> разу брама не чула таких слів, хоча чекала їх протягом <b>усього</b> свого існування.</li></ul>
+  <div class="note"><b>Пам’ятай:</b> правильно <b>усіх, всім</b> (не «усих», «всим»). Прикметник «цілий» можна замінити на «увесь» лише тоді, коли він означає «весь», а не «неушкоджений».</div>
+  ${Decl("oz1")}${Decl("oz2")}`
+};
+
+/* ---------- СТОРІНКИ ---------- */
+const GATES=[{t:"Займенник",full:"Брама 1. Що таке займенник"},{t:"9 розрядів",full:"Брама 2. Дев’ять розрядів"},{t:"Правопис",full:"Брама 3. Правопис і антисуржик"},{t:"Мудреці",full:"Брама 4. Стрічка мудреців"},{t:"Тест НМТ",full:"Головна брама. Тест НМТ"}];
+const SPELLC=S3.slice(0,13),GOVC=S3.slice(13);
+const PAGES=[
+ {id:"intro",g:0,t:"Що таке займенник",
+  T:()=>html`<p class="def"><b>Займенник</b> — самостійна частина мови, яка <b>вказує</b> на особу, предмет, ознаку чи кількість, але <b>не називає</b> їх. Відповідає на питання <b>хто? що? який? чий? скільки?</b> Наприклад: він, мій, себе, який, будь-хто, ніскільки.</p>
+   <div class="grid2"><div><h3>Згадаймо інші частини мови</h3><ul class="ex"><li><b>Іменник</b> називає предмети, осіб, явища: хто? що? — книга, вовк, вітер.</li><li><b>Прикметник</b> називає ознаки предметів: який? чий? — солодкий, весняний, батьків.</li><li><b>Числівник</b> означає кількість і порядок: скільки? котрий? — дванадцять, троє, перший.</li></ul></div>
+   <div><h3>Займенник лише вказує</h3><ul class="ex"><li>Побачила батька / автобус → Побачила <b>його</b>.</li><li>Взяла синю / шовкову сукню → Взяла <b>іншу</b> сукню.</li><li>Купи п’ять лимонів → Купи <b>скільки-небудь</b> лимонів.</li></ul></div></div>
+   <div class="note"><b>Подумай:</b> хто, це, ми, такі, будь-яких, мій, той, стільки відповідають на питання іменників, прикметників і числівників, але ними не є. Чому? Бо вони нічого не називають, а лише вказують.</div>
+   <p>Усі займенники змінюються за <b>відмінками</b>, а деякі — ще й за <b>родами</b> та <b>числами</b>: мій — моя — моє — мої; я — мене — мені — мною.</p>`,
+  P:Quotes},
+ {id:"rozriady",g:0,t:"Розряди займенників",
+  T:({go})=>html`<p class="def">За значенням займенники поділяють на <b>дев’ять розрядів</b>. Питальні й відносні — це ті самі слова, тому їх часто об’єднують у питально-відносні.</p>${RankTable()}
+   <h3 style=${{marginTop:"16px"}}>Карта розрядів: обери, щоб відкрити окрему сторінку</h3>
+   <div class="rmap">${RANKS.map(([k,t])=>html`<button key=${k} style=${{background:RC[k]}} onClick=${()=>go(RPAGE[k])}><b>${t}</b><span>${RANKTBL.find(r=>r[0]===t)[2]}</span></button>`)}</div>`,
+  P:Sort},
+ ...RANKS.map(([k,t])=>({id:RPAGE[k],g:1,t,rk:k,T:TH[RPAGE[k]],
+  P:k==="os"?Brackets:k==="zv"?Phrases:(p=>html`<${Pr} title=${{pyt:"Питальний чи відносний?",vid:"«Що» — займенник чи сполучник?",zap:"Разом чи окремо?",neo:"Разом, через дефіс чи окремо?",prys:"Обери правильну форму",vk:"Заміни штамп нормативним варіантом",oz:"Означальні займенники в реченні"}[k]}><${Quiz} id=${RPAGE[k]} c=${RC[k]} ...${p}/></${Pr}>`)})),
+ {id:"pravopys",g:2,t:"Правопис займенників",T:()=>html`<h3>Разом, через дефіс чи окремо</h3>${SPELL()}<div class="note"><b>Приставний н</b> з’являється після прийменника в особових займенниках 3-ї особи: до нього, з нею, на них. Присвійні його, її, їх — без н.</div>`,
+  P:p=>html`<${Deck} id="spell" cards=${SPELLC} title="Швидкі картки: правильно чи помилка?" ...${p}/>`},
+ {id:"surzhyk",g:2,t:"Антисуржик",T:()=>html`<div class="grid2"><div><h3>Керування</h3>${Tbl(["Неправильно","Правильно"],GOV)}</div><div><h3>Штампи й кальки</h3>${Tbl(["Неправильно","Правильно"],STAMP)}</div></div>`,
+  P:p=>html`<${Deck} id="gov" cards=${GOVC} title="Швидкі картки: правильно чи помилка?" ...${p}/>`},
+ {id:"mudretsi",g:3,t:"Стрічка мудреців",T:()=>html`<p class="def">Щоб знайти займенник, постав до слова питання і перевір: воно <b>називає</b> чи лише <b>вказує</b>? Знайдене слово отримає підпис зі своїм розрядом.</p><p>Не плутай займенники зі сполучниками (коли, щоб, але) і прислівниками (ніколи, де).</p>`,P:Feed},
+ {id:"test",g:4,t:"Тест НМТ"}
+];
+
+/* ---------- ТЕСТ ---------- */
+function Test({st,set,gates}){
+ const s=st.s5||{ans:{},cur:0,win:false};
+ const up=f=>set(x=>({...x,s5:f(x.s5||{ans:{},cur:0,win:false})}));
+ const q=ALLT[s.cur];const a=s.ans[q.k];
+ const answered=Object.keys(s.ans).length,score=ALLT.filter(t=>s.ans[t.k]===t.a).length;
+ const [open,setOpen]=useState(false);
+ useEffect(()=>{if(s.win){setOpen(false);const t=setTimeout(()=>setOpen(true),300);return()=>clearTimeout(t)}},[s.win]);
+ if(s.win)return html`<div class=${"win"+(open?" open":"")}>
+  <h2>Брама відчинилася!</h2>
+  <svg viewBox="0 0 420 220" aria-label="Пастушок із дідусем виходить крізь відчинену браму">
+   <rect width="420" height="220" fill="#2b4c8c"/><rect y="150" width="420" height="70" fill="#7fae6b"/><circle cx="330" cy="60" r="28" fill="#ffe2a6"/>
+   <rect x="120" y="40" width="180" height="140" fill="#c9a77a"/><path d="M160 180 V100 a50 50 0 0 1 100 0 V180Z" fill="#ffd98a"/>
+   <path d="M160 180 V100 a50 50 0 0 1 50 -50 V180Z" class="gate-door gl" fill="#8b5e34"/><path d="M210 180 V50 a50 50 0 0 1 50 50 V180Z" class="gate-door gr" fill="#8b5e34"/>
+   <g class="walker"><g transform="translate(150 128)"><circle cx="10" cy="-14" r="7" fill="#e6d3c0"/><path d="M4 -20 Q10 -26 16 -20" stroke="#fff" stroke-width="3" fill="none"/><rect x="4" y="-8" width="12" height="12" rx="3" fill="#5b6b7c"/><circle cx="10" cy="10" r="8" fill="#f1c9a0"/><rect x="3" y="18" width="14" height="22" rx="4" fill="#e2622f"/><rect x="4" y="40" width="5" height="12" fill="#1d2742"/><rect x="11" y="40" width="5" height="12" fill="#1d2742"/></g></g>
+  </svg>
+  <blockquote>«Вельмишановна брамо, чи була б ти така ласкава й випустила нас на волю, бо тільки ти можеш нас випустити».</blockquote>
+  <p>Пастушок промовив слово, якого не знав жоден яянин, — <b>«ти»</b>. Ти теж знайшов свої слова.</p>
+  <p style=${{fontSize:"22px",fontWeight:800}}>Тест: ${score}/${ALLT.length} · Брам відчинено: ${gates}/4</p>
+  <button class="btn" onClick=${()=>up(()=>({ans:{},cur:0,win:false}))}>Пройти тест знову</button></div>`;
+ const choose=i=>{if(a!=null)return;up(x=>({...x,ans:{...x.ans,[q.k]:i}}))};
+ return html`<div class="blk pr"><span class="lab">Практика</span>
+  <div style=${{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:"8px",marginBottom:"12px"}}><h3>20 завдань із презентації + 6 бонусних</h3><span class="badge">Відповіді: ${answered}/${ALLT.length} · правильно ${score}</span></div>
+  <div class="qnav">${ALLT.map((t,i)=>html`${i===T.length&&html`<span class="sep" key="sep">Бонус: завдання з zno.osvita.ua</span>`}<button key=${t.k} aria-label=${"Завдання "+t.num} class=${(i===s.cur?"cur ":"")+(s.ans[t.k]==null?"":s.ans[t.k]===t.a?"ok":"bad")} onClick=${()=>up(x=>({...x,cur:i}))}>${t.num}</button>`)}</div>
+  <div class="card qcard" key=${q.k} style=${{animation:"rise .35s"}}>
+   <div class="src">${q.bonus?html`Бонусне завдання · джерело: <a href="https://zno.osvita.ua/ukrmova/tag-zajmennik_1/">zno.osvita.ua</a>`:"Завдання "+q.num+" з 20"}</div>
+   <h3>${q.q}</h3>
+   ${q.o.map((o,i)=>html`<button key=${i} disabled=${a!=null} class=${"opt"+(a!=null&&i===q.a?" ok":a===i&&i!==q.a?" bad":"")} onClick=${()=>choose(i)}><span class="l">${L[i]}</span><span>${o}</span></button>`)}
+   ${a!=null&&html`<div class="expl"><b style=${{color:a===q.a?"var(--ok)":"var(--bad)"}}>${a===q.a?"Правильно! ":"Правильна відповідь — "+L[q.a]+". "}</b>${q.e}</div>`}
+   <div style=${{display:"flex",gap:"10px",marginTop:"14px",flexWrap:"wrap"}}>
+    ${s.cur>0&&html`<button class="btn ghost" onClick=${()=>up(x=>({...x,cur:x.cur-1}))}>Назад</button>`}
+    ${s.cur<ALLT.length-1&&html`<button class="btn ghost" onClick=${()=>up(x=>({...x,cur:x.cur+1}))}>Далі</button>`}
+    ${answered===ALLT.length&&html`<button class="btn" onClick=${()=>{up(x=>({...x,win:true}));scrollTo({top:0,behavior:"smooth"})}}>Відчинити головну браму</button>`}
+   </div></div></div>`;
+}
+
+/* ---------- ШПАРГАЛКА ---------- */
+function Cheat({close}){
+ const [t,setT]=useState(0);
+ useEffect(()=>{const k=e=>e.key==="Escape"&&close();addEventListener("keydown",k);document.body.style.overflow="hidden";return()=>{removeEventListener("keydown",k);document.body.style.overflow=""}},[]);
+ const tabs=["Розряди","Відмінювання","Правопис","Антисуржик"];
+ return html`<div class="ovl" onClick=${close}></div><aside class="drawer" role="dialog" aria-label="Шпаргалка">
+  <header><h2>Шпаргалка</h2><button class="x" aria-label="Закрити" onClick=${close}>×</button></header>
+  <div class="dtabs">${tabs.map((x,i)=>html`<button key=${i} class=${t===i?"on":""} onClick=${()=>setT(i)}>${x}</button>`)}</div>
+  <div class="dbody">
+   ${t===0&&html`<h4>Розряди займенників за значенням</h4>${RankTable()}<h4>Присвійні за особами</h4><p>мій, наш — I особа; твій, ваш — II; їхній — III; свій — будь-яка. <b>Його, її, їх</b> у значенні присвійних — без приставного н.</p>`}
+   ${t===1&&Object.keys(D).map(k=>Decl(k))}
+   ${t===2&&html`<h4>Разом / через дефіс / окремо</h4>${SPELL()}<h4>Приставний н</h4><p>Після прийменника в особових займенниках 3-ї особи: до нього, з нею, на них. Без прийменника — без н.</p>`}
+   ${t===3&&html`<h4>Керування</h4>${Tbl(["Неправильно","Правильно"],GOV)}<h4>Штампи й кальки</h4>${Tbl(["Неправильно","Правильно"],STAMP)}`}
+  </div></aside>`;
+}
+
+/* ---------- APP ---------- */
+const pageIdx=id=>Math.max(0,PAGES.findIndex(p=>p.id===id));
+function App({init}){
+ const [st,set]=useState(()=>{const h=location.hash.slice(1);const b=init||{};return {...b,page:PAGES.some(p=>p.id===h)?h:(b.page||"intro")}});
+ const [cheat,setCheat]=useState(false);
+ const ref=useRef(st);ref.current=st;
+ useEffect(()=>{window.claude?.hot?.snapshot?.(()=>({st:ref.current}));try{localStorage.setItem("yayan-v2",JSON.stringify(st))}catch(e){}},[st]);
+ useEffect(()=>{const f=()=>{const h=location.hash.slice(1);if(PAGES.some(p=>p.id===h))set(x=>x.page===h?x:{...x,page:h})};addEventListener("hashchange",f);return()=>removeEventListener("hashchange",f)},[]);
+ const pd=st.pd||{};
+ const pdone=id=>id==="test"?!!st.s5?.win:!!pd[id];
+ const gdone=g=>PAGES.filter(p=>p.g===g).every(p=>pdone(p.id));
+ const gates=[0,1,2,3].filter(gdone).length;
+ const idx=pageIdx(st.page),P=PAGES[idx];
+ const go=id=>{set(x=>({...x,page:id}));try{history.replaceState(null,"","#"+id)}catch(e){}const n=document.querySelector("main");if(n)scrollTo({top:n.getBoundingClientRect().top+scrollY-110,behavior:"smooth"})};
+ const markDone=()=>set(x=>({...x,pd:{...(x.pd||{}),[P.id]:1}}));
+ const props={st,set,done:pdone(P.id),markDone,go};
+ const inGate=PAGES.filter(p=>p.g===P.g);
+ const prev=PAGES[idx-1],next=PAGES[idx+1];
+ return html`
+  <section class="hero"><div class="wrap">
+   <div><h1>Втеча з Міста Яян</h1>
+    <p>У місті Яян кожен будує вежу для себе й чує тільки своє «я». Брами відчиняються лише перед тим, хто знайде правильні слова. Чергуй теорію й практику, відчини чотири брами знань — і головну разом із пастушком.</p>
+    <div class="prog"><span class="pill">Відчинено брам: ${gates}/4</span><div class="pbar"><i style=${{width:gates*25+"%"}}></i></div><button class="cheatbtn" onClick=${()=>setCheat(true)}>Шпаргалка</button></div></div>
+   <${City} gates=${gates}/>
+  </div></section>
+  <nav class="tabs" aria-label="Етапи квесту"><div class="wrap">
+   <div class="row">${GATES.map((g,i)=>html`<button key=${i} class=${(P.g===i?"on ":"")+((i<4?gdone(i):pdone("test"))?"done":"")} onClick=${()=>go(PAGES.find(p=>p.g===i).id)}><span class="n">${(i<4?gdone(i):pdone("test"))?"✓":i+1}</span>${g.t}</button>`)}</div>
+   ${inGate.length>1&&html`<div class="row sub">${inGate.map(p=>html`<button key=${p.id} class=${(p.id===P.id?"on ":"")+(pdone(p.id)?"done":"")} onClick=${()=>go(p.id)}>${p.rk&&html`<span class="dot" style=${{background:RC[p.rk]}}></span>`}${p.t}</button>`)}</div>`}
+  </div></nav>
+  <main><div class="wrap"><section class="stage" key=${P.id}>
+   <header><div><div class="kicker">${GATES[P.g].full}${inGate.length>1?` · сторінка ${inGate.indexOf(P)+1} з ${inGate.length}`:""}</div><h2 style=${P.rk?{color:RC[P.rk]}:null}>${P.rk==="zv"?"Зворотний займенник":P.rk?P.t+" займенники":P.t}</h2></div>${P.id!=="test"&&html`<span class=${"badge"+(pdone(P.id)?" ok":"")}>${pdone(P.id)?"Практику виконано":"Теорія → практика"}</span>`}</header>
+   ${P.id==="test"?html`<${Test} st=${st} set=${set} gates=${gates}/>`:html`<${Th} c=${P.rk&&RC[P.rk]}><${P.T} go=${go}/></${Th}><${P.P} ...${props}/>`}
+   <div class="pn">${prev?html`<button class="btn ghost" onClick=${()=>go(prev.id)}>← ${prev.t}</button>`:html`<span></span>`}${next&&html`<button class="btn" onClick=${()=>go(next.id)}>${next.t} →</button>`}</div>
+  </section></div></main>
+  ${cheat&&html`<${Cheat} close=${()=>setCheat(false)}/>`}`;
+}
+function start(d){let init=d&&d.st;if(!init){try{init=JSON.parse(localStorage.getItem("yayan-v2")||"null")}catch(e){}}ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} init=${init}/>`)}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
